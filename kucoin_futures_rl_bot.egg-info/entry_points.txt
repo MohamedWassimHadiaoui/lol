@@ -1,0 +1,2 @@
+[console_scripts]
+bot = bot.cli:app
