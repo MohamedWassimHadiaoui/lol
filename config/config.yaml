@@ -1,0 +1,97 @@
+# KuCoin Futures AI Trading Bot Configuration
+
+# API Configuration
+api:
+  # Set these in .env file or environment variables
+  api_key: ${KUCOIN_API_KEY}
+  api_secret: ${KUCOIN_API_SECRET}
+  api_passphrase: ${KUCOIN_API_PASSPHRASE}
+  sandbox: true  # Set to false for live trading
+
+# Trading Configuration
+trading:
+  symbol: "XBTUSDTM"  # BTC/USDT perpetual futures
+  timeframe: "1m"  # 1 minute candles
+  max_positions: 3  # Maximum concurrent positions
+  
+# Risk Management
+risk:
+  risk_per_trade: 0.02  # 2% of account balance per trade
+  max_leverage: 5  # Maximum leverage to use
+  stop_loss_pct: 0.01  # 1% stop loss
+  take_profit_pct: 0.02  # 2% take profit
+  trailing_stop_pct: 0.005  # 0.5% trailing stop
+  max_daily_loss: 0.05  # 5% max daily loss
+
+# Strategy Configuration
+strategies:
+  enabled:
+    - scalping
+    - breakout
+    - momentum_reversal
+    - fibonacci_retracement
+  
+  scalping:
+    quick_profit_target: 0.003  # 0.3% profit target
+    max_hold_time: 300  # 5 minutes max hold
+  
+  breakout:
+    lookback_period: 20
+    volume_threshold: 1.5  # 1.5x average volume
+  
+  momentum_reversal:
+    rsi_overbought: 70
+    rsi_oversold: 30
+    macd_threshold: 0
+  
+  fibonacci_retracement:
+    lookback_bars: 100
+    key_levels:
+      - 0.236
+      - 0.382
+      - 0.5
+      - 0.618
+      - 0.786
+
+# Reinforcement Learning Configuration
+rl:
+  enabled: true
+  learning_rate: 0.001
+  gamma: 0.95  # Discount factor
+  epsilon_start: 1.0  # Exploration rate
+  epsilon_end: 0.01
+  epsilon_decay: 0.995
+  batch_size: 32
+  memory_size: 10000
+  target_update_freq: 10  # Update target network every N episodes
+  training_freq: 4  # Train every N steps
+  model_save_freq: 100  # Save model every N episodes
+
+# Technical Indicators
+indicators:
+  rsi:
+    period: 14
+  macd:
+    fast_period: 12
+    slow_period: 26
+    signal_period: 9
+  bollinger_bands:
+    period: 20
+    std_dev: 2
+  sma:
+    periods: [20, 50, 200]
+  ema:
+    periods: [9, 21, 55]
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "logs/trading_bot.log"
+  max_file_size: 10485760  # 10 MB
+  backup_count: 5
+
+# Monitoring
+monitoring:
+  enable_performance_tracking: true
+  metrics_interval: 60  # seconds
+  save_trades_db: true
