@@ -1,0 +1,1 @@
+# mvp-kucoin-bot app package
