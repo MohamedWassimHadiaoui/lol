@@ -1,0 +1,7 @@
+python-dotenv
+requests
+pandas
+numpy
+plotly
+dash
+torch
